@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SchoolConnect.Mobile.ViewModels"
+             xmlns:model="clr-namespace:SchoolConnect.Mobile.Models"
+             x:Class="SchoolConnect.Mobile.Views.AdminDashboardPage"
+             x:DataType="vm:AdminDashboardViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource Secondary}">
+
+    <Grid ColumnDefinitions="Auto,*">
+
+        <!-- ===================== -->
+        <!-- MENU BÊN TRÁI -->
+        <!-- ===================== -->
+        <Grid Grid.Column="0">
+            <Border x:Name="MenuBorder"
+                    Style="{StaticResource DashboardCard}"
+                    Margin="20"
+                    WidthRequest="280">
+
+                <Grid RowDefinitions="Auto,*,Auto">
+
+                    <!-- Header -->
+                    <Grid Grid.Row="0" ColumnDefinitions="Auto,*" ColumnSpacing="15" Margin="7,0,0,10">
+                        <Image Grid.Column="0">
+                            <Image.Source>
+                                <FontImageSource Glyph="&#xf19d;"
+                                                 FontFamily="FontAwesomeSolid"
+                                                 Color="{StaticResource Primary}"
+                                                 Size="32"/>
+                            </Image.Source>
+                        </Image>
+
+                        <Label Grid.Column="1"
+                               Text="School Connect"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}"
+                               VerticalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding IsMenuCollapsed}"
+                                             Value="True">
+                                    <Setter Property="IsVisible" Value="False" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </Grid>
+
+                    <!-- Menu Items -->
+                    <CollectionView Grid.Row="1" ItemsSource="{Binding MenuItems}" SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="model:MenuItem">
+                                <HorizontalStackLayout Padding="15" Spacing="25">
+                                    <HorizontalStackLayout.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AdminDashboardViewModel}}, Path=NavigateToCommand}"
+                                                              CommandParameter="{Binding .}"/>
+                                    </HorizontalStackLayout.GestureRecognizers>
+                                    <Image>
+                                        <Image.Source>
+                                            <FontImageSource Glyph="{Binding IconGlyph}"
+                                                             FontFamily="FontAwesomeSolid"
+                                                             Color="{StaticResource TextSecondary}"
+                                                             Size="20"/>
+                                        </Image.Source>
+                                    </Image>
+                                    <Label Text="{Binding Title}"
+                                           FontSize="16"
+                                           TextColor="{StaticResource TextPrimary}"
+                                           VerticalOptions="Center">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label"
+                                                         Binding="{Binding Source={RelativeSource AncestorType={x:Type vm:AdminDashboardViewModel}}, Path=IsMenuCollapsed}"
+                                                         Value="True">
+                                                <Setter Property="IsVisible" Value="False" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </HorizontalStackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <!-- Footer (Profile) -->
+                    <Border Grid.Row="2" StrokeThickness="0">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ViewProfileCommand}"/>
+                        </Border.GestureRecognizers>
+                        <HorizontalStackLayout Spacing="15">
+                            <Border HeightRequest="50" WidthRequest="50" StrokeShape="RoundRectangle 25" StrokeThickness="0">
+                                <Image Source="https://i.pravatar.cc/100" Aspect="AspectFill"/>
+                            </Border>
+                            <VerticalStackLayout VerticalOptions="Center">
+                                <VerticalStackLayout.Triggers>
+                                    <DataTrigger TargetType="VerticalStackLayout"
+                                                 Binding="{Binding IsMenuCollapsed}"
+                                                 Value="True">
+                                        <Setter Property="IsVisible" Value="False" />
+                                    </DataTrigger>
+                                </VerticalStackLayout.Triggers>
+                                <Label Text="Admin" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}"/>
+                                <Label Text="admin@example.com" TextColor="{StaticResource TextSecondary}"/>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Border>
+
+                    <!-- Toggle Button ở giữa cạnh phải menu -->
+                    <ImageButton Grid.RowSpan="3"
+                                 Command="{Binding ToggleMenuCommand}"
+                                 BackgroundColor="White"
+                                 CornerRadius="15"
+                                 Padding="4"
+                                 WidthRequest="30"
+                                 HeightRequest="30"
+                                 VerticalOptions="Center"
+                                 HorizontalOptions="End"
+                                 Margin="-15,0,-15,0">
+                        <ImageButton.Source>
+                            <FontImageSource Glyph="{Binding ToggleMenuIcon}"
+                                             FontFamily="FontAwesomeSolid"
+                                             Color="{StaticResource TextSecondary}"
+                                             Size="16"/>
+                        </ImageButton.Source>
+                    </ImageButton>
+
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- ===================== -->
+        <!-- NỘI DUNG BÊN PHẢI -->
+        <!-- ===================== -->
+        <ScrollView Grid.Column="1">
+            <VerticalStackLayout Spacing="20" Padding="0,20,20,20">
+                <Label Text="Welcome to CPS"
+                       FontSize="Title"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextPrimary}"
+                       Margin="10,0"/>
+
+                <!-- Cards -->
+                <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="20">
+                    <Border Grid.Column="0" Style="{StaticResource DashboardCard}">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="15" VerticalOptions="Center">
+                            <Border Grid.Column="0"
+                                    BackgroundColor="{StaticResource CardBackgroundRed}"
+                                    HeightRequest="60"
+                                    WidthRequest="60">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="10"/>
+                                </Border.StrokeShape>
+                                <Image Aspect="AspectFit">
+                                    <Image.Source>
+                                        <FontImageSource Glyph="&#xf549;"
+                                                         FontFamily="FontAwesomeSolid"
+                                                         Color="{StaticResource CardIconRed}"
+                                                         Size="30"/>
+                                    </Image.Source>
+                                </Image>
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="Schools" TextColor="{StaticResource TextSecondary}" FontSize="16"/>
+                                <Label Text="6000" TextColor="{StaticResource TextPrimary}" FontSize="24" FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="1" Style="{StaticResource DashboardCard}">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="15" VerticalOptions="Center">
+                            <Border Grid.Column="0"
+                                    BackgroundColor="{StaticResource CardBackgroundBlue}"
+                                    HeightRequest="60"
+                                    WidthRequest="60">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="10"/>
+                                </Border.StrokeShape>
+                                <Image Aspect="AspectFit">
+                                    <Image.Source>
+                                        <FontImageSource Glyph="&#xf501;"
+                                                         FontFamily="FontAwesomeSolid"
+                                                         Color="{StaticResource CardIconBlue}"
+                                                         Size="30"/>
+                                    </Image.Source>
+                                </Image>
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="Students" TextColor="{StaticResource TextSecondary}" FontSize="16"/>
+                                <Label Text="25000" TextColor="{StaticResource TextPrimary}" FontSize="24" FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="2" Style="{StaticResource DashboardCard}" />
+                    <Border Grid.Column="3" Style="{StaticResource DashboardCard}" />
+                </Grid>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="20">
+                    <Border Grid.Column="0" Style="{StaticResource DashboardCard}">
+                        <Label Text="Nội dung Lịch &amp; Attendance"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource DashboardCard}">
+                        <Label Text="Nội dung Biểu đồ &amp; Top Scorer"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

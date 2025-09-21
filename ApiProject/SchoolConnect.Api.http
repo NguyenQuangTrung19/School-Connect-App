@@ -1,0 +1,6 @@
+@SchoolConnect.Api_HostAddress = http://localhost:5138
+
+GET {{SchoolConnect.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
